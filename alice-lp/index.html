@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>作ったのに売れないページを、売れる流れへ｜ALICE LP制作</title>
+<meta name="description" content="楽天ショップを13年運営してきた作り手が、「誰の・どんな悩みを・何で解決するか」から逆算してランディングページをつくります。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500&family=Noto+Serif+JP:wght@500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<!--
+================================================================
+  ALICE LP（ランディングページ）
+
+  ■ 土台にした型：デジイナ大学 清水先生「売れる公式」（2026/11/26 講義）
+     売上 ＝ 集客 × 販売 × 商品設計（掛け算。1つでも0なら売上0）
+     コンセプト ＝ 誰の・どんな問題を・何で解決するか
+     ✕ 機能から話す → ○ 悩みが消えた後の姿を話す
+     流れ ＝ 入口（知ってもらう）→ 受け皿（LINE＋無料プレゼント）→ 出口（商品）
+
+  ■ このLPのコンセプト（講義の「ひろみんさんに当てはめると」より）
+     誰の　　：自分でページを作った／頼んだのに、売れない人
+     どんな悩み：LP・ページを作っても売れない
+     何で解決：売っている人が作る、売れるページ
+     足りない物：受け皿（LINE登録＋無料プレゼント）← このLPのゴール
+
+  ■ ポートフォリオ（alice-design.pages.dev）はそのまま残し、
+     このページは「1人に向けて、1つの行動（LINE登録）をしてもらう」専用ページ。
+
+  ■ 色やフォントはポートフォリオと同じ。ブランドの印象をそろえるため。
+     色を変えたいときは、下の :root の中だけ直せばOK。
+================================================================
+-->
+<style>
+:root{
+  --black:#141110;      /* 文字・暗い背景 */
+  --cream:#f7f3ee;      /* 明るい背景（交互に使う） */
+  --white:#fffdfb;      /* 基本の背景 */
+  --accent:#c08d4e;     /* 金：ボタンなど目立たせたい所 */
+  --accent-l:#dcb279;   /* 明るい金：暗い背景の上で使う */
+  --accent-d:#8f6224;   /* 濃い金：明るい背景の上で使う */
+  --muted:#6f665e;      /* 補足の文字 */
+  --line:#e4dcd2;       /* 区切り線 */
+  --line-green:#06c755; /* LINEの公式カラー（LINEボタンだけに使う） */
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans JP',sans-serif;color:var(--black);background:var(--white);line-height:1.9;letter-spacing:.02em;line-break:strict;overflow-x:hidden;padding-bottom:84px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:'Noto Serif JP',serif;word-break:keep-all;overflow-wrap:anywhere;font-weight:600}
+.gara{font-family:'Cormorant Garamond',serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}  /* LPは読ませるページなので幅は狭め */
+section{padding:96px 0}
+.dark{background:var(--black);color:#fff}
+.cream{background:var(--cream)}
+.center{text-align:center}
+
+/* 見出しのセット（英語の小見出し＋日本語の大見出し） */
+.sh{margin-bottom:44px}
+.sh .en{font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.34em;color:var(--accent-d);margin-bottom:12px}
+.dark .sh .en{color:var(--accent-l)}
+.sh h2{font-size:clamp(26px,6vw,38px);line-height:1.5}
+.sh h2 em{font-style:normal;color:var(--accent-d)}
+.dark .sh h2 em{color:var(--accent-l)}
+.sh p{margin-top:18px;color:var(--muted);font-size:15px}
+.dark .sh p{color:rgba(255,255,255,.65)}
+
+/* ボタン */
+.btn{display:block;max-width:440px;margin:0 auto;text-align:center;font-weight:700;font-size:16px;padding:20px 24px;border-radius:999px;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn small{display:block;font-size:12px;font-weight:400;opacity:.9;margin-bottom:2px}
+.btn-line{background:var(--line-green);color:#fff;box-shadow:0 6px 18px rgba(6,199,85,.28)}
+.btn-sub{margin-top:14px;font-size:14px;font-weight:500;padding:14px;border:1px solid currentColor;max-width:320px}
+.micro{margin-top:12px;font-size:12px;color:var(--muted);text-align:center}
+.dark .micro{color:rgba(255,255,255,.55)}
+
+/* ===== ① ファーストビュー ===== */
+.fv{background:var(--black);color:#fff;padding:0;position:relative;overflow:hidden}
+.fv-bg{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;opacity:.22;transform:rotate(-6deg) scale(1.25)}
+.fv-bg img{width:100%;aspect-ratio:16/11;object-fit:cover;object-position:top}
+.fv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,16,.55),rgba(20,17,16,.92))}
+.fv-in{position:relative;z-index:1;padding:110px 22px 80px;max-width:760px;margin:0 auto;text-align:center}
+.fv .tag{display:inline-block;font-size:12px;letter-spacing:.18em;color:var(--accent-l);border:1px solid rgba(220,178,121,.5);padding:6px 16px;border-radius:999px;margin-bottom:28px}
+.fv h1{font-size:clamp(32px,8.4vw,60px);line-height:1.4}
+.fv h1 em{font-style:normal;color:var(--accent-l)}
+.fv .lead{margin:26px auto 0;max-width:520px;font-size:15px;color:rgba(255,255,255,.75)}
+.stats{display:flex;justify-content:center;gap:30px;margin:40px 0 44px;flex-wrap:wrap}
+.stats .n{font-family:'Noto Serif JP',serif;font-size:30px;line-height:1}
+.stats .n small{font-size:12px;color:var(--accent-l);margin-left:2px}
+.stats .l{font-size:11px;letter-spacing:.12em;color:rgba(255,255,255,.6);margin-top:8px}
+
+/* ===== ② お悩み ===== */
+.pains{list-style:none;display:grid;gap:12px}
+.pains li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px 18px 54px;position:relative;font-size:15px}
+.pains li::before{content:"";position:absolute;left:20px;top:22px;width:18px;height:18px;border:2px solid var(--accent);border-radius:4px}
+.pains li::after{content:"";position:absolute;left:25px;top:24px;width:6px;height:11px;border:solid var(--accent-d);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.pain-end{margin-top:36px;text-align:center;font-family:'Noto Serif JP',serif;font-size:19px;line-height:1.8}
+.pain-end em{font-style:normal;background:linear-gradient(transparent 62%,rgba(220,178,121,.45) 62%)}
+
+/* ===== ③ 原因（売れる公式） ===== */
+.formula{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0 30px}
+.formula .box{flex:1;max-width:150px;background:rgba(255,255,255,.06);border:1px solid rgba(220,178,121,.4);border-radius:10px;padding:14px 6px}
+.formula .box b{display:block;font-family:'Noto Serif JP',serif;font-size:17px;white-space:nowrap}
+.formula .box span{font-size:10.5px;line-height:1.5;display:block;color:rgba(255,255,255,.55)}
+.formula .x{font-size:18px;color:var(--accent-l)}
+.zero{background:rgba(255,255,255,.05);border-radius:12px;padding:24px;font-size:15px;color:rgba(255,255,255,.8)}
+.zero b{color:var(--accent-l)}
+
+/* ===== ④ 解決（3ステップ） ===== */
+.steps{display:grid;gap:18px}
+.step{display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 22px}
+.step .n{font-family:'Cormorant Garamond',serif;font-size:44px;line-height:1;color:var(--accent-d);text-align:center}
+.step h3{font-size:18px;line-height:1.6;margin-bottom:6px}
+.step p{font-size:14px;color:var(--muted)}
+
+/* ===== ⑤ ビフォー・アフター ===== */
+.ba{display:grid;gap:14px}
+.ba-row{display:grid;grid-template-columns:1fr 28px 1fr;align-items:center;gap:8px}
+.ba-row div{border-radius:10px;padding:16px;font-size:14px;line-height:1.7}
+.ba .bad{background:#efe9e2;color:var(--muted)}
+.ba .bad::before{content:"✕ 機能を話す";display:block;font-size:11px;font-weight:700;letter-spacing:.08em;margin-bottom:6px}
+.ba .good{background:#fff;border:2px solid var(--accent);font-weight:500}
+.ba .good::before{content:"○ 悩みが消えた姿を話す";display:block;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent-d);margin-bottom:6px}
+.ba .arrow{text-align:center;color:var(--accent);font-size:20px}
+@media(max-width:560px){.ba-row{grid-template-columns:1fr}.ba .arrow{transform:rotate(90deg)}}
+
+/* ===== ⑥ なぜ私から？ ===== */
+.why{display:grid;gap:30px}
+.why .item{border-left:2px solid var(--accent-l);padding-left:20px}
+.why .n{font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.3em;color:var(--accent-l)}
+.why h3{font-size:19px;line-height:1.6;margin:6px 0 8px}
+.why p{font-size:14px;color:rgba(255,255,255,.65)}
+
+/* ===== ⑦ 制作サンプル ===== */
+.works{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+@media(max-width:560px){.works{grid-template-columns:1fr}}
+.work .fr{overflow:hidden;border-radius:8px;border:1px solid var(--line);aspect-ratio:16/11;background:#ddd}
+.work img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .8s}
+.work:hover img{transform:scale(1.05)}
+.work .cat{display:inline-block;margin-top:12px;font-size:10px;letter-spacing:.2em;color:var(--accent-d);border:1px solid var(--accent-d);padding:2px 9px}
+.work h3{font-size:16px;margin-top:6px}
+.work p{font-size:13px;color:var(--muted)}
+.note{margin-top:26px;font-size:12px;color:var(--muted);text-align:center}
+
+/* ===== ⑧ 料金 ===== */
+.price{display:grid;gap:14px}
+.pr{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
+.pr.main{border:2px solid var(--accent)}
+.pr h3{font-size:17px}
+.pr p{font-size:13px;color:var(--muted)}
+.pr .yen{font-family:'Noto Serif JP',serif;font-weight:600;white-space:nowrap;font-size:16px}
+
+/* ===== ⑨ 流れ ===== */
+.flow{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:f}
+@media(max-width:560px){.flow{grid-template-columns:1fr 1fr}}
+.flow li{background:var(--white);border-radius:10px;padding:22px 12px;text-align:center}
+.flow .n{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--accent-d);line-height:1}
+.flow h3{font-size:15px;margin:8px 0 4px}
+.flow p{font-size:12px;color:var(--muted)}
+
+/* ===== ⑩ よくある質問 ===== */
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-weight:500;list-style:none;padding-right:28px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q.";color:var(--accent-d);font-family:'Cormorant Garamond',serif;font-size:20px;margin-right:8px}
+.faq summary::after{content:"+";position:absolute;right:4px;top:0;color:var(--accent-d);font-size:20px}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin-top:10px;font-size:14px;color:var(--muted);padding-left:28px}
+
+/* ===== ⑪ 受け皿（最後のCTA） ===== */
+.gift{background:#fff;color:var(--black);border-radius:16px;padding:32px 24px;margin:0 auto 34px;max-width:520px;text-align:left}
+.gift .label{display:inline-block;background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
+.gift h3{font-size:21px;line-height:1.6;margin:14px 0 12px}
+.gift ul{list-style:none;font-size:14px}
+.gift li{padding:6px 0 6px 22px;position:relative;border-bottom:1px dashed var(--line)}
+.gift li::before{content:"✓";position:absolute;left:0;color:var(--accent-d);font-weight:700}
+footer{background:var(--black);color:rgba(255,255,255,.5);text-align:center;font-size:11px;letter-spacing:.2em;padding:28px 16px;border-top:1px solid #332c28}
+footer a{text-decoration:underline}
+
+/* ===== スマホで画面下に固定されるボタン ===== */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(20,17,16,.94);padding:12px 16px calc(12px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .35s}
+.sticky.show{transform:none}
+.sticky .btn{padding:14px;font-size:15px}
+@media(min-width:900px){.sticky{display:none}body{padding-bottom:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<main>
+
+<!--
+  ① ファーストビュー（入口）
+  役割：3秒で「自分のことだ」と思ってもらう。
+  ・見出しは「機能」ではなく「悩みが消えた後の姿」（清水先生：✕機能 → ○悩みが消えた姿）
+  ・数字で信頼を補強（13年・4.59・12業種はポートフォリオと同じ事実だけ）
+  ・ボタンは最初から置く。読む前に決めている人もいるため。
+-->
+<header class="fv">
+  <div class="fv-bg" aria-hidden="true">
+    <img src="https://alice-design.pages.dev/images/water-site-v2.jpg" alt="">
+    <img src="https://alice-design.pages.dev/images/cafe-site.jpg" alt="">
+    <img src="https://alice-design.pages.dev/images/39ya-redesign.jpg" alt="">
+    <img src="https://alice-design.pages.dev/images/salon-site.jpg" alt="">
+    <img src="https://alice-design.pages.dev/images/dental-site.jpg" alt="">
+    <img src="https://alice-design.pages.dev/images/hair-site.jpg" alt="">
+  </div>
+  <div class="fv-in">
+    <p class="tag">楽天ショップ13年の運営者がつくるLP</p>
+    <h1>見に来た人が、<br><em>買って帰る</em>ページへ。</h1>
+    <p class="lead">「作ったのに売れない」ページには、理由があります。<br>売る側に13年立ってきた私が、<br>「誰の・どんな悩みを解決するか」から逆算してつくります。</p>
+    <div class="stats">
+      <div><p class="n">13<small>年</small></p><p class="l">楽天ショップ運営</p></div>
+      <div><p class="n">4.59<small>／5</small></p><p class="l">自店レビュー</p></div>
+      <div><p class="n">12<small>業種</small></p><p class="l">制作サンプル</p></div>
+    </div>
+    <!-- ▼ LINE_URL：LINE公式アカウントの友だち追加URLに差し替える（下の2か所も同じ） -->
+    <a class="btn btn-line" href="#LINE_URL"><small>LINEで受け取る（無料）</small>売れるページ チェックリスト</a>
+    <p class="micro">登録はLINEの「友だち追加」だけ。いつでもブロックできます。</p>
+  </div>
+</header>
+
+<!--
+  ② お悩み（共感）
+  役割：読者に「そう、それ」とうなずいてもらう。
+  ・清水先生：悩みのヒントはクラウドソーシングの募集文にある
+    → 毎日読んだ募集文から、ここの言葉をどんどん差し替えていく
+  ・最後の1行で「あなたのせいじゃない」と受け止めて、次の原因へつなぐ
+-->
+<section class="cream">
+  <div class="wrap">
+    <div class="sh center">
+      <p class="en">WORRY</p>
+      <h2>こんなこと、<br>ありませんか？</h2>
+    </div>
+    <ul class="pains">
+      <li>お金をかけてページを作ったのに、問い合わせが来ない</li>
+      <li>見た目はきれい。でも、なぜ売れないのかが分からない</li>
+      <li>SNSや広告から人は来るのに、そのまま帰ってしまう</li>
+      <li>何を書けばいいのか、どこから直せばいいのか迷っている</li>
+      <li>デザインは頼めても、「売り方」まで相談できる人がいない</li>
+    </ul>
+    <p class="pain-end">ひとつでも当てはまったら、<br><em>ページの「見た目」ではなく「流れ」</em>の問題かもしれません。</p>
+  </div>
+</section>
+
+<!--
+  ③ 原因（売れる公式）
+  役割：「なぜ売れないのか」を、ひと目で分かる形で見せる。
+  ・清水先生の「売れる公式」＝集客 × 販売 × 商品設計（掛け算）
+  ・掛け算なので、どれか1つが0だと全部0 → 「きれいなだけ」では売れない理由になる
+-->
+<section class="dark">
+  <div class="wrap center">
+    <div class="sh">
+      <p class="en">REASON</p>
+      <h2>売上は、<em>掛け算</em>で<br>決まります。</h2>
+    </div>
+    <div class="formula" aria-label="売上 ＝ 集客 × 販売 × 商品設計">
+      <div class="box"><b>集客</b><span>人が来る</span></div>
+      <span class="x">×</span>
+      <div class="box"><b>販売</b><span>ページで伝わる</span></div>
+      <span class="x">×</span>
+      <div class="box"><b>商品設計</b><span>誰の悩みを解く</span></div>
+    </div>
+    <div class="zero">
+      掛け算なので、<b>どれか1つが0なら、売上も0</b>です。<br>
+      デザインだけ整えても、「誰の、どんな悩みを解決するのか」が抜けていると、<br>見に来た人は「自分には関係ない」と帰ってしまいます。
+    </div>
+  </div>
+</section>
+
+<!--
+  ④ 解決（ALICEのやり方）
+  役割：「じゃあどうするの？」に答える。手順を見せると安心してもらえる。
+  ・清水先生：コンセプト＝誰の・どんな問題を・何で解決／1人に決める
+  ・流れ：入口 → 受け皿 → 出口
+-->
+<section>
+  <div class="wrap">
+    <div class="sh center">
+      <p class="en">SOLUTION</p>
+      <h2>ALICEは、<br>この3つから<em>逆算</em>します。</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <p class="n">01</p>
+        <div><h3>「誰の悩みか」を1人に決める</h3><p>まずヒアリングで、あなたのお客さんを1人に絞ります。みんなに向けたページは、誰の心にも残りません。</p></div>
+      </div>
+      <div class="step">
+        <p class="n">02</p>
+        <div><h3>「悩みが消えた後」の言葉で書く</h3><p>お客さんが買うのは商品の機能ではなく、悩みが消えた後の自分です。その姿が浮かぶ言葉に置き換えます。</p></div>
+      </div>
+      <div class="step">
+        <p class="n">03</p>
+        <div><h3>入口 → 受け皿 → 出口でつなぐ</h3><p>いきなり買ってもらおうとせず、LINE登録や無料プレゼントで「つながる場所」をつくってから、商品へご案内します。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--
+  ⑤ ビフォー・アフター（言葉の変化）
+  役割：「言葉を変えるだけで、こんなに違う」を体感してもらう。
+  ・1行目はSakuyaのパールで実際に使っている考え方（講義メモの当てはめ例）
+  ・新しい事例ができたら、ここに足していく
+-->
+<section class="cream">
+  <div class="wrap">
+    <div class="sh center">
+      <p class="en">BEFORE / AFTER</p>
+      <h2>同じ商品でも、<br>言葉で<em>伝わり方</em>が<br>変わります。</h2>
+    </div>
+    <div class="ba">
+      <div class="ba-row"><div class="bad">本真珠・7mm・花珠ランク</div><span class="arrow">→</span><div class="good">冠婚葬祭で「何を着けていけばいい？」と、もう迷わない</div></div>
+      <div class="ba-row"><div class="bad">スマホ対応・予約フォーム付き</div><span class="arrow">→</span><div class="good">通勤電車の中で、そのまま予約が終わる</div></div>
+      <div class="ba-row"><div class="bad">税務・会計に幅広く対応</div><span class="arrow">→</span><div class="good">むずかしい税金の話を、自分の言葉で分かるようになる</div></div>
+    </div>
+  </div>
+</section>
+
+<!--
+  ⑥ なぜ私から？（強み）
+  役割：清水先生の問い「なんで、あなたから買うの？」に答える。
+  ・ポートフォリオのSTRENGTHと同じ事実だけを使う（盛らない）
+  ・お客様の声は、実際の制作実績ができたらここの下に追加する
+-->
+<section class="dark">
+  <div class="wrap">
+    <div class="sh">
+      <p class="en">WHY ALICE</p>
+      <h2>つくる人ではなく、<br><em>売る人</em>がつくります。</h2>
+    </div>
+    <div class="why">
+      <div class="item"><p class="n">01</p><h3>13年、自分の店で売ってきました</h3><p>楽天でアクセサリーショップを運営しています。レビューは4.59（3,000件超）、優良ショップにも選んでいただきました。どう見せれば買ってもらえるかを、売上で確かめてきました。</p></div>
+      <div class="item"><p class="n">02</p><h3>売れているLPを993件分析した型</h3><p>感覚ではなく、実際に売れているページの構成をもとに設計します。</p></div>
+      <div class="item"><p class="n">03</p><h3>使ってはいけない言葉を知っています</h3><p>整骨院の「治る」、美容の「痩せる」。薬機法・景表法に触れる表現を避けながら、それでも伝わる言い方に置き換えます。</p></div>
+      <div class="item"><p class="n">04</p><h3>AIを使うので、速くて手ごろ</h3><p>調査と下書きをAIで短縮。そのぶん費用を抑え、修正のお返事も早くお戻しします。</p></div>
+    </div>
+  </div>
+</section>
+
+<!--
+  ⑦ 制作サンプル（証拠）
+  役割：「どんなページになるの？」を先に見てもらい、不安を消す。
+  ・ポートフォリオの画像とページをそのまま使っている（リンク先はポートフォリオ）
+  ・LPを探している人向けなので、LPとECを先頭に並べている
+-->
+<section>
+  <div class="wrap">
+    <div class="sh center">
+      <p class="en">WORKS</p>
+      <h2>先に、<em>完成形</em>を<br>見てください。</h2>
+      <p>クリックすると実際のページが開きます。</p>
+    </div>
+    <div class="works">
+      <a class="work" href="https://alice-design.pages.dev/サンプルサイト/water-site-v2/index.html" target="_blank" rel="noopener"><div class="fr"><img src="https://alice-design.pages.dev/images/water-site-v2.jpg" alt="ウォーターサーバーのLP制作サンプル" loading="lazy"></div><span class="cat">LP</span><h3>Club Eco Water</h3><p>申し込みまでの摩擦を削ったサブスクLP</p></a>
+      <a class="work" href="https://alice-design.pages.dev/サンプルサイト/39ya-redesign/index.html" target="_blank" rel="noopener"><div class="fr"><img src="https://alice-design.pages.dev/images/39ya-redesign.jpg" alt="ECブランドサイトのリニューアル案" loading="lazy"></div><span class="cat">EC BRAND</span><h3>自社ECブランド</h3><p>実際に運営しているパールブランドの改善案</p></a>
+      <a class="work" href="https://alice-design.pages.dev/サンプルサイト/salon-site/index.html" target="_blank" rel="noopener"><div class="fr"><img src="https://alice-design.pages.dev/images/salon-site.jpg" alt="エステサロンの制作サンプル" loading="lazy"></div><span class="cat">ESTHETIC</span><h3>Salon Blanche</h3><p>高級感と清潔感を両立させた白基調</p></a>
+      <a class="work" href="https://alice-design.pages.dev/サンプルサイト/seikotsu-site/index.html" target="_blank" rel="noopener"><div class="fr"><img src="https://alice-design.pages.dev/images/seikotsu-site.jpg" alt="整骨院の制作サンプル" loading="lazy"></div><span class="cat">CLINIC</span><h3>ふらわ整骨院・整体院</h3><p>「治る」を使わずに安心を伝える言い換え</p></a>
+    </div>
+    <p class="note">※ 制作サンプルです。実在の企業様からの受注案件ではありません。<br><a href="https://alice-design.pages.dev/#works" target="_blank" rel="noopener" style="text-decoration:underline">12業種すべてのサンプルを見る →</a></p>
+  </div>
+</section>
+
+<!--
+  ⑧ 料金
+  役割：「いくらかかるの？」の不安を先に消す。
+  ・金額はポートフォリオと同じ。変えるときは両方そろえる。
+-->
+<section class="cream">
+  <div class="wrap">
+    <div class="sh center">
+      <p class="en">PRICE</p>
+      <h2>料金</h2>
+    </div>
+    <div class="price">
+      <div class="pr main"><div><h3>ランディングページ制作</h3><p>広告・SNSからの受け皿になる縦長ページ</p></div><p class="yen">お見積り</p></div>
+      <div class="pr"><div><h3>ホームページ制作</h3><p>店舗・事務所の公式サイト（保守 ¥9,900〜）</p></div><p class="yen">¥9,800〜</p></div>
+      <div class="pr"><div><h3>EC支援（楽天・Amazon）</h3><p>商品ページのリライト・写真の見せ方</p></div><p class="yen">スポット可</p></div>
+    </div>
+  </div>
+</section>
+
+<!--
+  ⑨ ご依頼の流れ
+  役割：申し込んだ後のイメージを持ってもらい、行動のハードルを下げる。
+-->
+<section>
+  <div class="wrap">
+    <div class="sh center">
+      <p class="en">FLOW</p>
+      <h2>ご依頼の流れ</h2>
+    </div>
+    <ol class="flow" style="background:var(--cream);padding:10px;border-radius:14px">
+      <li><p class="n">01</p><h3>ご相談</h3><p>業種とお困りごとを伺います</p></li>
+      <li><p class="n">02</p><h3>お見積り</h3><p>内容と金額をご提示します</p></li>
+      <li><p class="n">03</p><h3>制作</h3><p>たたき台を見せながら進めます</p></li>
+      <li><p class="n">04</p><h3>公開・保守</h3><p>公開後の更新もご相談ください</p></li>
+    </ol>
+  </div>
+</section>
+
+<!--
+  ⑩ よくある質問
+  役割：申し込み直前の「でも…」を1つずつ消す。
+  ・実際に聞かれた質問が出てきたら、ここに足していく
+-->
+<section class="cream">
+  <div class="wrap faq">
+    <div class="sh center">
+      <p class="en">Q&amp;A</p>
+      <h2>よくあるご質問</h2>
+    </div>
+    <details><summary>何を準備すればいいですか？</summary><p>業種とお困りごとだけで大丈夫です。「何から決めればいいか分からない」段階からご相談いただけます。</p></details>
+    <details><summary>遠方でも頼めますか？</summary><p>オンラインで全国対応しています（拠点：京都）。ご連絡は原則メールにて承ります。</p></details>
+    <details><summary>楽天やAmazonの商品ページも相談できますか？</summary><p>はい。商品ページのリライトや写真の見せ方など、運営者としての実感からご提案します。</p></details>
+    <details><summary>医療・美容など、表現に制限のある業種でも大丈夫ですか？</summary><p>薬機法・景表法に触れる表現を避けながら、伝わる言い方に置き換えます。</p></details>
+  </div>
+</section>
+
+<!--
+  ⑪ 受け皿（最後のCTA）
+  役割：このLPのゴール。清水先生：足りないのは「受け皿（LINE登録＋無料プレゼント）」
+  ・いきなり「制作のご依頼」ではなく、まず無料でつながってもらう
+  ・プレゼントの中身（下の3項目）は【仮】。実際に作る内容に合わせて直す
+  ・メール相談は「すぐ頼みたい人」向けのサブの出口
+-->
+<section class="dark center" id="cta">
+  <div class="wrap">
+    <div class="sh">
+      <p class="en">FREE GIFT</p>
+      <h2>まずは、あなたのページを<br><em>自分で</em>点検してみませんか？</h2>
+    </div>
+    <div class="gift">
+      <span class="label">LINE登録で無料プレゼント</span>
+      <h3>売れるページ<br>チェックリスト</h3>
+      <ul>
+        <li>最初の3秒で「自分のことだ」と思ってもらえているか</li>
+        <li>機能ではなく「悩みが消えた姿」で書けているか</li>
+        <li>入口 → 受け皿 → 出口がつながっているか</li>
+      </ul>
+    </div>
+    <a class="btn btn-line" href="#LINE_URL"><small>LINEで受け取る（無料）</small>チェックリストをもらう</a>
+    <p class="micro">登録はLINEの「友だち追加」だけ。いつでもブロックできます。</p>
+    <a class="btn btn-sub" href="mailto:pipasol87@gmail.com">すぐに相談したい方はメールで</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © ALICE ／ ウェブ制作・EC支援　<a href="https://alice-design.pages.dev/">ポートフォリオ</a>
+</footer>
+
+<!-- スマホ用：少しスクロールすると画面下にLINEボタンが出る -->
+<div class="sticky" id="sticky">
+  <a class="btn btn-line" href="#LINE_URL">LINEで無料チェックリストをもらう</a>
+</div>
+<script>
+  var st=document.getElementById('sticky'), cta=document.getElementById('cta');
+  function onScroll(){
+    var past=window.scrollY>600;
+    var r=cta.getBoundingClientRect(), atCta=r.top<window.innerHeight && r.bottom>0;
+    st.classList.toggle('show', past && !atCta); /* 最後のCTAが見えている間は隠す */
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+</script>
+</body>
+</html>
