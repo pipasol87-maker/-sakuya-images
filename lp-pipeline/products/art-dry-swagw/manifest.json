@@ -1,0 +1,17 @@
+{
+  "id": "art-dry-swagw",
+  "title": "ドライフラワー スワッグ（ホワイトメイン）",
+  "rakutenUrl": "https://item.rakuten.co.jp/sakuya/art-dry-swagw/",
+  "outDir": "../../../swag2026",
+  "lp": [
+    ["s1", "fv"],
+    ["s2", "pain"],
+    ["s3", "choose"],
+    ["s4", "handmade"],
+    ["s5", "decorate"],
+    ["s6", "white"],
+    ["s7", "gift-faq"],
+    ["s8", "close"]
+  ],
+  "sq": "sq.html"
+}

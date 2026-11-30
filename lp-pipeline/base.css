@@ -1,0 +1,36 @@
+@import url("./node_modules/@fontsource/noto-serif-jp/400.css");
+@import url("./node_modules/@fontsource/noto-serif-jp/600.css");
+@import url("./node_modules/@fontsource/noto-sans-jp/400.css");
+@import url("./node_modules/@fontsource/noto-sans-jp/500.css");
+@import url("./node_modules/@fontsource/noto-sans-jp/700.css");
+@import url("./node_modules/@fontsource/cormorant-garamond/400-italic.css");
+@import url("./node_modules/@fontsource/cormorant-garamond/500.css");
+
+:root{
+  --bg:#faf8f4; --bg2:#f1ece4; --white:#fff;
+  --ink:#3f362f; --sub:#7a6d61; --line:#ddd2c3;
+  --sage:#8c9b7c; --sage-d:#66765a; --cta:#66765a; --gold:#b79a6a; --rose:#c49d90;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1000px;background:var(--bg)}
+body{font-family:"Noto Sans JP",sans-serif;color:var(--ink);font-size:30px;line-height:1.85;letter-spacing:.04em;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%}
+.page{width:1000px;position:relative;overflow:hidden;background:var(--bg)}
+.en{font-family:"Cormorant Garamond",serif;font-style:italic;letter-spacing:.06em;color:var(--sage-d)}
+.serif{font-family:"Noto Serif JP",serif}
+.num{font-family:"Cormorant Garamond",serif;font-variant-numeric:lining-nums}
+
+.sec-h{text-align:center;padding:96px 60px 50px}
+.sec-h .en{font-size:42px;line-height:1;display:block;margin-bottom:20px}
+.sec-h h2{font-family:"Noto Serif JP",serif;font-weight:600;font-size:52px;line-height:1.55;letter-spacing:.08em}
+.sec-h p{margin-top:22px;font-size:29px;color:var(--sub)}
+.mark{background:linear-gradient(transparent 64%,#e9dfcf 64%)}
+.note{font-size:21px;color:var(--sub);line-height:1.6;letter-spacing:.02em}
+.imgnote{position:absolute;color:#fff;font-size:19px;text-shadow:0 0 8px rgba(0,0,0,.5);letter-spacing:.04em}
+
+/* single CTA, same wording/color on every block */
+.cta{margin:70px 60px 0;padding-bottom:80px}
+.cta .btn{background:var(--cta);color:#fff;border-radius:70px;text-align:center;padding:30px 20px 28px;box-shadow:0 8px 0 #4f5c45}
+.cta .btn b{display:block;font-size:38px;letter-spacing:.1em;font-weight:700;line-height:1.4}
+.cta .btn span{display:block;font-size:22px;opacity:.92;letter-spacing:.08em;margin-top:4px}
+.cta .sub{text-align:center;font-size:22px;color:var(--sub);margin-top:24px}

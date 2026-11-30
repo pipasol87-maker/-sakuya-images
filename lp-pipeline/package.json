@@ -1,0 +1,13 @@
+{
+  "name": "sakuya-lp-pipeline",
+  "private": true,
+  "description": "咲屋 楽天商品ページ用 LP画像・スクエアスライドのビルド",
+  "scripts": {
+    "build": "node scripts/build.js"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.0.0",
+    "@fontsource/noto-sans-jp": "^5.0.0",
+    "@fontsource/noto-serif-jp": "^5.0.0"
+  }
+}
