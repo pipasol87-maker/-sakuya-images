@@ -4,14 +4,40 @@
   "rakutenUrl": "https://item.rakuten.co.jp/sakuya/art-dry-swagw/",
   "outDir": "../../../swag2026",
   "lp": [
-    ["s1", "fv"],
-    ["s2", "pain"],
-    ["s3", "choose"],
-    ["s4", "handmade"],
-    ["s5", "decorate"],
-    ["s6", "white"],
-    ["s7", "gift-faq"],
-    ["s8", "close"]
+    [
+      "s1",
+      "fv"
+    ],
+    [
+      "s2",
+      "pain"
+    ],
+    [
+      "s3",
+      "choose"
+    ],
+    [
+      "s4",
+      "handmade"
+    ],
+    [
+      "s5",
+      "decorate"
+    ],
+    [
+      "s6",
+      "white"
+    ],
+    [
+      "s7",
+      "gift-faq"
+    ],
+    [
+      "s8",
+      "close"
+    ]
   ],
-  "sq": "sq.html"
+  "sq": "sq.html",
+  "fileBase": "swagw",
+  "rcabinetDir": "https://image.rakuten.co.jp/sakuya/cabinet/shohin01/08391560/"
 }

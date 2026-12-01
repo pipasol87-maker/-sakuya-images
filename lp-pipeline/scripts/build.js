@@ -31,7 +31,8 @@ const RAKUTEN_MAX_BYTES = 2 * 1024 * 1024; // R-Cabinet: 2MB max
     await p.evaluate(() => document.fonts.ready);
     await p.waitForTimeout(300);
     const h = Math.ceil(await p.evaluate(() => document.querySelector('.page').getBoundingClientRect().height));
-    const file = path.join(out, 'lp', `${m.id}-lp${String(i + 1).padStart(2, '0')}-${name}.jpg`);
+    // Short names: R-Cabinet file names must stay short and ASCII.
+    const file = path.join(out, 'lp', `${m.fileBase || m.id}-lp${String(i + 1).padStart(2, '0')}.jpg`);
     await p.screenshot({ path: file, type: 'jpeg', quality: 90, fullPage: true, clip: { x: 0, y: 0, width: 1000, height: h } });
     check(file, h);
   }
@@ -43,12 +44,30 @@ const RAKUTEN_MAX_BYTES = 2 * 1024 * 1024; // R-Cabinet: 2MB max
     await p.waitForTimeout(300);
     const ids = await p.$$eval('section.sl', els => els.map(e => e.id));
     for (const [i, id] of ids.entries()) {
-      const file = path.join(out, 'sq', `${m.id}-sq${String(i + 1).padStart(2, '0')}.jpg`);
+      const file = path.join(out, 'sq', `${m.fileBase || m.id}-sq${String(i + 1).padStart(2, '0')}.jpg`);
       await (await p.$('#' + id)).screenshot({ path: file, type: 'jpeg', quality: 90 });
       check(file, 1000);
     }
   }
   await b.close();
+
+  // Paste-ready description HTML, assuming the LP images are uploaded to R-Cabinet
+  // (manifest.rcabinetDir) under the same file names.
+  if (m.rcabinetDir) {
+    const lpFiles = m.lp.map((_, i) => `${m.fileBase || m.id}-lp${String(i + 1).padStart(2, '0')}.jpg`);
+    const imgs = lpFiles.map(f => `<img src="${m.rcabinetDir}${f}" width="100%"><br>`).join('\n');
+    const doc = [
+      `<!-- ${m.title} / ${m.rakutenUrl}`,
+      `     1) R-Cabinet の ${m.rcabinetDir} と同じフォルダに lp/ と sq/ の画像を同じファイル名でアップ`,
+      `     2) 下の「PC用販売説明文」「スマートフォン用商品説明文」を差し替え（クーポン等のバナーを残す場合はその前後に貼る）`,
+      `     3) 商品画像は sq/ の 01〜10 をこの順で登録（01 がサムネイル） -->`,
+      '', '<!-- ===== PC用販売説明文 ===== -->', imgs,
+      '', '<!-- ===== スマートフォン用商品説明文 ===== -->', imgs, '',
+    ].join('\n');
+    fs.writeFileSync(path.join(out, 'rakuten-paste.html'), doc);
+    console.log(path.relative(process.cwd(), path.join(out, 'rakuten-paste.html')));
+  }
+
   if (problems.length) { console.error('NG:\n' + problems.join('\n')); process.exit(1); }
   console.log('OK: all images within Rakuten limits');
 })();
